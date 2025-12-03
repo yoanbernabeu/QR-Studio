@@ -86,10 +86,9 @@
                 <span class="font-bold text-xl tracking-tight text-white">QR <span class="text-brand-500">Studio</span></span>
             </div>
             <div class="flex items-center gap-4">
-                <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Documentation</a>
-                <button class="text-sm bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-md transition-all">
+                <a href="https://github.com/yoanbernabeu/QR-Studio" target="_blank" class="text-sm bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-md transition-all">
                     <i class="fa-brands fa-github mr-2"></i>GitHub
-                </button>
+                </a>
             </div>
         </div>
     </nav>
@@ -134,14 +133,18 @@
                             <span class="text-sm text-gray-300">Couleur Principale</span>
                             <div class="flex items-center gap-2">
                                 <span id="colorMainHex" class="text-xs text-gray-500 font-mono">#FFFFFF</span>
-                                <input type="color" id="colorMain" value="#ffffff" class="w-8 h-8 cursor-pointer bg-transparent">
+                                <div class="relative w-8 h-8 rounded overflow-hidden border border-white/20 ring-1 ring-white/5">
+                                    <input type="color" id="colorMain" value="#ffffff" class="absolute -top-2 -left-2 w-12 h-12 cursor-pointer bg-transparent p-0 border-0">
+                                </div>
                             </div>
                         </div>
                         <div class="flex items-center justify-between p-3 bg-dark-950 rounded-lg border border-dark-800">
                             <span class="text-sm text-gray-300">Couleur de Fond</span>
                             <div class="flex items-center gap-2">
                                 <span id="colorBgHex" class="text-xs text-gray-500 font-mono">#02040A</span>
-                                <input type="color" id="colorBg" value="#02040a" class="w-8 h-8 cursor-pointer bg-transparent">
+                                <div class="relative w-8 h-8 rounded overflow-hidden border border-white/20 ring-1 ring-white/5">
+                                    <input type="color" id="colorBg" value="#02040a" class="absolute -top-2 -left-2 w-12 h-12 cursor-pointer bg-transparent p-0 border-0">
+                                </div>
                             </div>
                         </div>
                     </div>
