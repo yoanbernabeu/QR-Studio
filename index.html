@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Studio - Générateur Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QR Code Library -->
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981', // Emerald 500
+                            600: '#059669', // Emerald 600
+                            900: '#064e3b',
+                        },
+                        dark: {
+                            950: '#02040a', // Main bg - Almost black
+                            900: '#0f1117', // Card bg
+                            800: '#1e293b', // Borders
+                            700: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #02040a;
+            color: #e2e8f0;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1117; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+        .glass-panel {
+            background: rgba(15, 17, 23, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+        input[type="color"]::-webkit-color-swatch {
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="border-b border-white/10 bg-dark-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+                    <i class="fa-solid fa-qrcode text-white text-lg"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-white">QR <span class="text-brand-500">Studio</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Documentation</a>
+                <button class="text-sm bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-md transition-all">
+                    <i class="fa-brands fa-github mr-2"></i>GitHub
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Controls (8 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Input Section -->
+            <div class="bg-dark-900 border border-dark-800 rounded-xl p-6 shadow-sm relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-1 h-full bg-brand-500"></div>
+                <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+                    <i class="fa-solid fa-link text-brand-500 mr-3"></i> Contenu
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">URL ou Texte</label>
+                        <div class="relative">
+                            <input type="text" id="data" 
+                                class="w-full bg-dark-950 border border-dark-800 text-white text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-3 pl-10 placeholder-gray-600 transition-all" 
+                                placeholder="https://votre-startup.com" value="https://example.com">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-globe text-gray-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customization Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Colors -->
+                <div class="bg-dark-900 border border-dark-800 rounded-xl p-6">
+                    <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-palette text-brand-500 mr-3"></i> Couleurs
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-dark-950 rounded-lg border border-dark-800">
+                            <span class="text-sm text-gray-300">Couleur Principale</span>
+                            <div class="flex items-center gap-2">
+                                <span id="colorMainHex" class="text-xs text-gray-500 font-mono">#FFFFFF</span>
+                                <input type="color" id="colorMain" value="#ffffff" class="w-8 h-8 cursor-pointer bg-transparent">
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-dark-950 rounded-lg border border-dark-800">
+                            <span class="text-sm text-gray-300">Couleur de Fond</span>
+                            <div class="flex items-center gap-2">
+                                <span id="colorBgHex" class="text-xs text-gray-500 font-mono">#02040A</span>
+                                <input type="color" id="colorBg" value="#02040a" class="w-8 h-8 cursor-pointer bg-transparent">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shapes -->
+                <div class="bg-dark-900 border border-dark-800 rounded-xl p-6">
+                    <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-shapes text-brand-500 mr-3"></i> Formes
+                    </h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">Points</label>
+                            <select id="dotType" class="w-full bg-dark-950 border border-dark-800 text-white text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2.5">
+                                <option value="square">Carrés (Classique)</option>
+                                <option value="dots" selected>Points (Moderne)</option>
+                                <option value="rounded">Arrondis</option>
+                                <option value="extra-rounded">Très arrondis</option>
+                                <option value="classy">Élégant</option>
+                                <option value="classy-rounded">Élégant Arrondi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">Coins</label>
+                            <select id="cornerType" class="w-full bg-dark-950 border border-dark-800 text-white text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2.5">
+                                <option value="square">Carré</option>
+                                <option value="dot">Rond</option>
+                                <option value="extra-rounded" selected>Extra Arrondi</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo Upload -->
+            <div class="bg-dark-900 border border-dark-800 rounded-xl p-6">
+                <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+                    <i class="fa-solid fa-image text-brand-500 mr-3"></i> Logo (Optionnel)
+                </h2>
+                <div class="flex items-center justify-center w-full">
+                    <label for="file" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dark-800 border-dashed rounded-lg cursor-pointer bg-dark-950 hover:bg-dark-800 hover:border-brand-500 transition-all group">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-gray-500 group-hover:text-brand-500 mb-2 transition-colors"></i>
+                            <p class="text-sm text-gray-400"><span class="font-semibold text-brand-500">Cliquez pour upload</span> ou glissez-déposez</p>
+                            <p class="text-xs text-gray-500 mt-1">SVG, PNG, JPG (Max. 2MB)</p>
+                        </div>
+                        <input id="file" type="file" class="hidden" accept="image/*" />
+                    </label>
+                </div>
+                <div id="fileName" class="mt-2 text-xs text-brand-500 text-center hidden"></div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Preview & Actions (4 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+            
+            <!-- Preview Card -->
+            <div class="bg-dark-900 border border-dark-800 rounded-xl p-6 sticky top-24 shadow-2xl shadow-brand-900/20">
+                <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-6 text-center">Aperçu en temps réel</h2>
+                
+                <div class="flex justify-center mb-8">
+                    <div class="p-4 bg-white/5 rounded-2xl border border-white/10 shadow-inner" id="preview-container">
+                        <div id="canvas" class="rounded-lg overflow-hidden"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex gap-2">
+                        <select id="extension" class="bg-dark-950 border border-dark-800 text-white text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-1/3 p-2.5">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="webp">WEBP</option>
+                            <option value="svg">SVG</option>
+                        </select>
+                        <button id="downloadBtn" class="w-2/3 text-dark-950 bg-brand-500 hover:bg-brand-400 focus:ring-4 focus:ring-brand-900 font-bold rounded-lg text-sm px-5 py-2.5 text-center transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)]">
+                            <i class="fa-solid fa-download mr-2"></i> Télécharger
+                        </button>
+                    </div>
+                    <button id="saveHistoryBtn" class="w-full text-gray-300 bg-dark-800 hover:bg-dark-700 border border-dark-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-all">
+                        <i class="fa-regular fa-bookmark mr-2"></i> Sauvegarder dans l'historique
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Card -->
+            <div class="bg-dark-900 border border-dark-800 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-white flex items-center">
+                        <i class="fa-solid fa-clock-rotate-left text-gray-500 mr-3"></i> Historique
+                    </h2>
+                    <button id="clearHistory" class="text-xs text-red-400 hover:text-red-300 hover:underline">Tout effacer</button>
+                </div>
+                
+                <div id="historyList" class="space-y-3 max-h-[300px] overflow-y-auto pr-2">
+                    <!-- History Items will be injected here -->
+                    <div class="text-center text-gray-600 py-4 text-sm italic">Aucun historique récent</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2023 QR Studio. Design "Supabase-like" Edition.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Configuration Initiale ---
+        const qrOptions = {
+            width: 300,
+            height: 300,
+            type: "svg",
+            data: "https://example.com",
+            image: "",
+            dotsOptions: {
+                color: "#ffffff",
+                type: "dots"
+            },
+            backgroundOptions: {
+                color: "#02040a",
+            },
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 10
+            },
+            cornersSquareOptions: {
+                type: "extra-rounded",
+                color: "#ffffff" // Assurer que les coins suivent la couleur principale par défaut
+            },
+            cornersDotOptions: {
+                type: "dot",
+                color: "#ffffff"
+            }
+        };
+
+        let qrCode = new QRCodeStyling(qrOptions);
+        const canvasContainer = document.getElementById("canvas");
+        
+        // --- Éléments DOM ---
+        const inputs = {
+            data: document.getElementById('data'),
+            colorMain: document.getElementById('colorMain'),
+            colorBg: document.getElementById('colorBg'),
+            dotType: document.getElementById('dotType'),
+            cornerType: document.getElementById('cornerType'),
+            file: document.getElementById('file'),
+            extension: document.getElementById('extension')
+        };
+        
+        const displays = {
+            colorMainHex: document.getElementById('colorMainHex'),
+            colorBgHex: document.getElementById('colorBgHex'),
+            fileName: document.getElementById('fileName')
+        };
+
+        const buttons = {
+            download: document.getElementById('downloadBtn'),
+            save: document.getElementById('saveHistoryBtn'),
+            clear: document.getElementById('clearHistory')
+        };
+
+        // --- Initialisation ---
+        qrCode.append(canvasContainer);
+        
+        // --- Fonctions Core ---
+        const updateQR = () => {
+            // Récupération des valeurs
+            qrOptions.data = inputs.data.value || " ";
+            qrOptions.dotsOptions.color = inputs.colorMain.value;
+            qrOptions.dotsOptions.type = inputs.dotType.value;
+            qrOptions.backgroundOptions.color = inputs.colorBg.value;
+            
+            // Mise à jour des coins pour matcher la couleur principale (optionnel mais plus joli par défaut)
+            qrOptions.cornersSquareOptions.type = inputs.cornerType.value;
+            qrOptions.cornersSquareOptions.color = inputs.colorMain.value;
+            qrOptions.cornersDotOptions.color = inputs.colorMain.value;
+
+            // Mise à jour Hex Text
+            displays.colorMainHex.innerText = inputs.colorMain.value.toUpperCase();
+            displays.colorBgHex.innerText = inputs.colorBg.value.toUpperCase();
+
+            // Appliquer
+            qrCode.update(qrOptions);
+        };
+
+        // --- Gestion Historique (LocalStorage) ---
+        const getHistory = () => JSON.parse(localStorage.getItem('qr_history') || '[]');
+        
+        const saveToHistory = () => {
+            const history = getHistory();
+            const newItem = {
+                id: Date.now(),
+                data: inputs.data.value,
+                date: new Date().toLocaleDateString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+                options: {
+                    colorMain: inputs.colorMain.value,
+                    colorBg: inputs.colorBg.value,
+                    dotType: inputs.dotType.value,
+                    cornerType: inputs.cornerType.value
+                }
+            };
+
+            // Éviter les doublons consécutifs
+            if (history.length > 0 && history[0].data === newItem.data && history[0].options.colorMain === newItem.options.colorMain) {
+                return; // On ne sauvegarde pas si c'est identique au dernier
+            }
+
+            history.unshift(newItem); // Ajouter au début
+            if (history.length > 10) history.pop(); // Garder max 10 items
+            
+            localStorage.setItem('qr_history', JSON.stringify(history));
+            renderHistory();
+            
+            // Petit feedback visuel sur le bouton
+            const originalText = buttons.save.innerHTML;
+            buttons.save.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Sauvegardé !';
+            buttons.save.classList.add('text-brand-500', 'border-brand-500');
+            setTimeout(() => {
+                buttons.save.innerHTML = originalText;
+                buttons.save.classList.remove('text-brand-500', 'border-brand-500');
+            }, 2000);
+        };
+
+        const loadItem = (id) => {
+            const history = getHistory();
+            const item = history.find(i => i.id === id);
+            if (item) {
+                inputs.data.value = item.data;
+                inputs.colorMain.value = item.options.colorMain;
+                inputs.colorBg.value = item.options.colorBg;
+                inputs.dotType.value = item.options.dotType;
+                inputs.cornerType.value = item.options.cornerType;
+                updateQR();
+            }
+        };
+        // Expose globally for HTML inline onclick
+        window.loadItem = loadItem;
+
+        const deleteItem = (e, id) => {
+            e.stopPropagation();
+            let history = getHistory();
+            history = history.filter(i => i.id !== id);
+            localStorage.setItem('qr_history', JSON.stringify(history));
+            renderHistory();
+        };
+        // Expose globally for HTML inline onclick
+        window.deleteItem = deleteItem;
+
+        const renderHistory = () => {
+            const history = getHistory();
+            const list = document.getElementById('historyList');
+            list.innerHTML = '';
+
+            if (history.length === 0) {
+                list.innerHTML = '<div class="text-center text-gray-600 py-4 text-sm italic">Aucun historique récent</div>';
+                return;
+            }
+
+            history.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-3 bg-dark-950 border border-dark-800 rounded-lg hover:border-brand-500/50 cursor-pointer transition-all group';
+                div.onclick = () => loadItem(item.id);
+                div.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <div class="w-8 h-8 rounded bg-dark-800 flex items-center justify-center shrink-0 border border-dark-700">
+                            <i class="fa-solid fa-qrcode text-gray-400 text-xs"></i>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span class="text-sm text-gray-300 font-medium truncate block w-full">${item.data}</span>
+                            <span class="text-xs text-gray-600">${item.date}</span>
+                        </div>
+                    </div>
+                    <button class="text-gray-600 hover:text-red-400 p-1 opacity-0 group-hover:opacity-100 transition-opacity" onclick="deleteItem(event, ${item.id})">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+        };
+
+        // --- Event Listeners ---
+        inputs.data.addEventListener('input', updateQR);
+        inputs.colorMain.addEventListener('input', updateQR);
+        inputs.colorBg.addEventListener('input', updateQR);
+        inputs.dotType.addEventListener('change', updateQR);
+        inputs.cornerType.addEventListener('change', updateQR);
+
+        inputs.file.addEventListener('change', () => {
+            const file = inputs.file.files[0];
+            if (file) {
+                displays.fileName.innerText = file.name;
+                displays.fileName.classList.remove('hidden');
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    qrOptions.image = e.target.result;
+                    updateQR();
+                }
+                reader.readAsDataURL(file);
+            } else {
+                qrOptions.image = "";
+                displays.fileName.classList.add('hidden');
+                updateQR();
+            }
+        });
+
+        buttons.download.addEventListener('click', () => {
+            const ext = inputs.extension.value;
+            qrCode.download({ name: "qr-studio-export", extension: ext });
+            saveToHistory(); // Auto-save on download
+        });
+
+        buttons.save.addEventListener('click', saveToHistory);
+        
+        buttons.clear.addEventListener('click', () => {
+            if(confirm('Voulez-vous vraiment effacer tout l\'historique ?')) {
+                localStorage.removeItem('qr_history');
+                renderHistory();
+            }
+        });
+
+        // --- Boot ---
+        updateQR(); // Initial render
+        renderHistory(); // Load history
+
+    </script>
+</body>
+</html>
